@@ -13,3 +13,12 @@ docker run -d \
   -p 5435:5432 \
   -v pgdata-csv:/var/lib/postgresql/data \
   postgres:15-alpine
+
+i=0
+while [ "$i" -lt 30 ]; do
+  if docker exec pg-csv pg_isready -U baocao -d baocao >/dev/null 2>&1; then
+    break
+  fi
+  i=$((i + 1))
+  sleep 1
+done
